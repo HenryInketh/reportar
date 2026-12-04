@@ -106,6 +106,17 @@ main{max-width:1180px;margin:0 auto;padding:8px 28px 40px}
 .lp-swoosh:before{content:'';position:absolute;left:0;top:0;width:55%;height:26%;background:var(--lc2);border-bottom-right-radius:100% 100%}.lp-corners:before{content:'';position:absolute;left:0;top:0;border-top:30px solid var(--lc1);border-right:30px solid transparent}.lp-corners:after{content:'';position:absolute;right:0;bottom:0;border-bottom:30px solid var(--lc1);border-left:30px solid transparent}.lp-frame:before{content:'';position:absolute;right:0;top:0;width:45%;height:12%;background:var(--lc1)}.lp-frame:after{content:'';position:absolute;left:0;bottom:0;width:45%;height:12%;background:var(--lc1)}
 a.btn{display:inline-flex;align-items:center;min-height:38px;padding:7px 14px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-weight:600;text-decoration:none}a.btn:hover{background:var(--ac2);border-color:var(--ac)}
 .rc .pkg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0}.rc .pth{margin:10px 0 2px;font-weight:700;font-size:12px}
+.bsw{overflow:auto;max-height:72vh;border:1px solid var(--bd);border-radius:8px;background:var(--card)}
+table.bs{width:max-content;min-width:100%;border-collapse:separate;border-spacing:0;font-size:12px}
+.bs th,.bs td{border-right:1px solid var(--bd);border-bottom:1px solid var(--bd);padding:4px 5px;text-align:center;white-space:nowrap;background:var(--card);color:var(--tx)}
+.bs th{background:#ece8f6;color:#000;font-weight:700}.bs .bsmx th{font-weight:400;font-size:11px;background:#f4f1fa}
+.bs td.bsm,.bs th.bsm{text-align:left;min-width:150px;max-width:190px;overflow:hidden;text-overflow:ellipsis}.bs .bsn{min-width:34px}
+.bs td.bst{font-weight:700;background:#f7f5fc;color:#000}.bs td.bsf{color:#c00000}.bs td.bsg{color:#999;background:#f3f3f3}.bs tr.bsav td{font-weight:700;background:#eee;color:#000}
+.bsx thead tr:nth-child(1) th{position:sticky;top:0;z-index:3}.bsx thead tr:nth-child(2) th{position:sticky;top:27px;z-index:3}.bsx thead tr:nth-child(3) th{position:sticky;top:54px;z-index:3}
+.bsx th.bsn,.bsx td.bsn{position:sticky;left:0;z-index:2}.bsx th.bsm,.bsx td.bsm{position:sticky;left:34px;z-index:2;box-shadow:2px 0 0 var(--bd)}.bsx thead th.bsn,.bsx thead th.bsm{z-index:5}
+.bsbar{display:flex;gap:8px;align-items:center;margin:8px 0}.bsbar input{flex:1;width:auto}.bsbar button{min-width:44px}
+@media(max-width:600px){.bs td.bsm,.bs th.bsm{min-width:100px;max-width:104px;font-size:11px;left:28px!important}.bs .bsn{min-width:28px;max-width:28px;padding:4px 2px}}
+@media print{.bsb{page-break-after:always}.bsb:last-child{page-break-after:auto}.bsb table.bs{width:100%;font-size:8px}.bsb .bs th,.bsb .bs td{padding:2px 3px;border:1px solid #888;background:#fff;color:#000}.bsb .bs th{background:#e6e6e6}}
 </style></head><body>
 <div id="app"><aside id="side"></aside><div id="mw"><header id="top"></header><main id="v"></main></div></div><div id="tabs" role="navigation" aria-label="Main"></div><div id="sheet"></div><div id="pall"></div><div id="dlg"></div><div id="lock"><div class="card"><h2>🔒 REPORTAR</h2><input id="pin" type="password" inputmode="numeric" placeholder="Enter PIN" autocomplete="off"><p id="lmsg" class="warn"></p><button class="pri" id="unlock">Unlock</button></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -201,7 +212,7 @@ function scores(){const c=ui.cls,subs=subsFor(c,curDept()).map(x=>x.name);if(!su
  const sts=S.students.filter(s=>s.class===c&&dOK(s)&&offered(s).some(x=>x.name===ui.sub));
  return`<div class="card"><h2>Enter scores</h2><div class="row"><div><label>Class</label><select data-ui="cls">${copts(c)}</select></div>${deptSel()}<div><label>Subject</label><select data-ui="sub">${opts(subs,ui.sub)}</select></div></div>
  <input id="sq" placeholder="Search student name or number" style="margin-bottom:6px"><p class="mu" id="prog">${ui.sub?done(c,ui.sub):'Add subjects first'}</p><p class="mu">${tby(c,ui.sub)}</p>${dlBanner(c,ui.sub)}<div class="sc"><table><tr><th>Student</th>${['1st','2nd','Exam'].map((l,i)=>`<th>${l} (${cf(ui.cls).max[i]})</th>`).join('')}</tr>${sts.map(s=>{const a=(S.scores[s.id]||{})[ui.sub]||['','',''];return`<tr data-nm="${esc((s.name+' '+(s.adm||'')).toLowerCase())}"><td>${esc(s.name)}</td>${[0,1,2].map(i=>`<td><input class="n" type="number" min="0" max="${cf(ui.cls).max[i]}" data-sc="${s.id}|${i}" value="${a[i]??''}"></td>`).join('')}</tr>`}).join('')}</table></div></div>${importUI()}`}
-function broad(){const rows=dfilter(calc(ui.cls)),an=subjAn(ui.cls,curDept());return`<div class="card land"><h2>Broadsheet: ${esc(cname(ui.cls))}, ${esc(S.school.term)} ${esc(S.school.session)}</h2><select class="noprint" data-ui="cls">${copts(ui.cls)}</select> <span class="noprint">${deptSel()}</span> <button class="noprint pri" style="margin-top:6px" onclick="print()">Print</button><div class="sc" style="margin-top:8px"><table><tr><th>No</th><th>Name</th><th>Adm no</th><th>Dept</th><th>Total</th><th>Subjects</th><th>Avg %</th><th>Pos</th><th>Dept pos</th><th>Grade</th></tr>${rows.map(r=>`<tr><td>${r.q}</td><td>${esc(r.s.name)}</td><td>${esc(r.s.adm||'')}</td><td>${esc(r.s.dept||'')}</td><td>${r.avg==null?'':r.tot}</td><td>${r.n}</td><td>${r.avg??''}</td><td>${ord(r.pos)}</td><td>${ord(r.dpos)}</td><td>${r.avg==null?'':grade(r.avg,ui.cls).grade}</td></tr>`).join('')}</table></div></div>
+function broad(){const rows=dfilter(calc(ui.cls)),an=subjAn(ui.cls,curDept());return bsCard()+`<div class="card land"><h2>Class ranking</h2><div class="sc" style="margin-top:8px"><table><tr><th>No</th><th>Name</th><th>Adm no</th><th>Dept</th><th>Total</th><th>Subjects</th><th>Avg %</th><th>Pos</th><th>Dept pos</th><th>Grade</th></tr>${rows.map(r=>`<tr><td>${r.q}</td><td>${esc(r.s.name)}</td><td>${esc(r.s.adm||'')}</td><td>${esc(r.s.dept||'')}</td><td>${r.avg==null?'':r.tot}</td><td>${r.n}</td><td>${r.avg??''}</td><td>${ord(r.pos)}</td><td>${ord(r.dpos)}</td><td>${r.avg==null?'':grade(r.avg,ui.cls).grade}</td></tr>`).join('')}</table></div></div>
  <div class="card land"><h2>Subject analysis</h2><div class="sc"><table><tr><th>Subject</th><th>Scored</th><th>High</th><th>Low</th><th>Avg</th><th>Pass</th><th>Fail</th><th>Pass %</th><th>Remark</th></tr>${an.map(a=>`<tr><td>${esc(a.name)}</td><td>${a.n}</td><td>${a.hi}</td><td>${a.lo}</td><td>${a.avg}</td><td>${a.pass}</td><td>${a.fail}</td><td>${a.pct}</td><td>${a.rem}</td></tr>`).join('')}</table></div><p class="mu">Pass mark: ${cf(ui.cls).pass??40}% of the total score.</p></div>`}
 function subPool(s,x){const wide=x.p&&(x.p.ALL||x.p.TRADE);return S.students.filter(o=>peerCls(s.class).includes(o.class)&&(wide||o.dept===s.dept)&&offered(o).some(z=>z.name===x.name))}
 function subPos(cls,name,id){const s=S.students.find(o=>o.id===id),x=(S.classes[cls]?.subjects||[]).find(y=>y.name===name);if(!s||!x)return'';const tots=[];let mine=null;
@@ -218,7 +229,7 @@ function cardHTML(r,rows,w){const s=r.s,sc=S.school,R=rcDesign(s.class),D=cardDa
 function report(){const rows=dfilter(calc(ui.cls));if(!rows.find(r=>r.s.id==ui.stu))ui.stu=rows[0]?.s.id||'';const r=rows.find(r=>r.s.id==ui.stu),s=r?.s;
  const ctl=r?`<label>Class teacher comment (blank = automatic)</label><textarea rows="2" data-st="${s.id}|tc">${esc(s.tc)}</textarea><label>Principal comment (blank = automatic)</label><textarea rows="2" data-st="${s.id}|pc">${esc(s.pc)}</textarea>`:'';
  return`<div class="card noprint"><h2>Report card</h2><div class="row"><div><label>Class</label><select data-ui="cls">${copts(ui.cls)}</select></div>${deptSel()}<div><label>Student</label><select data-ui="stu">${rows.map(r=>`<option value="${r.s.id}" ${r.s.id==ui.stu?'selected':''}>${r.q}. ${esc(r.s.name)}</option>`).join('')}</select></div></div>${ctl}
- <p class="row"><button class="pri" onclick="print()">Print</button><button id="prall">Print whole class</button><button id="wdone">Word: this student</button><button id="wdall">Word: whole class</button></p><hr><h3>Save as a file</h3><label>PDF password (optional)</label><input id="pdfpw" value="${esc(ui.pw||'')}" autocomplete="off"><p class="row"><button class="pri" id="pdfone">Save PDF: this student</button><button id="zipall">Class ZIP: folder per student</button></p><p class="mu">Files are named after each student. The ZIP has one folder per student with the PDF inside. Print layout is A4 portrait.</p></div><div class="card" id="repwrap">${r?cardHTML(r,rows):'<p class="mu">No student in this class.</p>'}</div>`}
+ <p class="row"><button class="pri" onclick="print()">Print</button><button id="prall">Print whole class</button><button class="pri" id="albpdf">Class album (one PDF)</button><button id="wdone">Word: this student</button><button id="wdall">Word: whole class</button></p><hr><h3>Save as a file</h3><label>PDF password (optional)</label><input id="pdfpw" value="${esc(ui.pw||'')}" autocomplete="off"><p class="row"><button class="pri" id="pdfone">Save PDF: this student</button><button id="zipall">Class ZIP: folder per student</button></p><p class="row"><label style="display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="albcov" ${ui.albcov!==false?'checked':''} style="width:auto"> Cover and contents page</label><select id="albord" style="width:auto"><option value="list">Order: class list</option><option value="pos" ${ui.albord=='pos'?'selected':''}>Order: by position</option></select></p><p class="mu">The album is one PDF with every student in this class, page by page, ready to print as a book. The ZIP has one folder per student. Print layout is A4 portrait.</p></div><div class="card" id="repwrap">${r?cardHTML(r,rows):'<p class="mu">No student in this class.</p>'}</div>`}
 const IA=['1st Test','2nd Test','Exam'];
 const isN=v=>v!==''&&v!=null&&!isNaN(+v);
 const lineSplit=l=>{const m=l.trim().match(/^(.*?)[\s:\-–]+(\d+(?:\.\d+)?)\s*$/);return m?[m[1].trim(),m[2]]:[l.trim()]};
@@ -314,7 +325,7 @@ async function encExport(){const pw=await inp('Choose a backup passphrase. It ca
  const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await dk(pw,salt),te.encode(JSON.stringify(S))));dl(JSON.stringify({v:1,salt:b64(salt),iv:b64(iv),data:b64(ct)}),'reportar-backup.enc.json')}
 async function impBackup(f){if(!f)return;try{let j=JSON.parse(await f.text());if(j.data&&j.iv){const pw=await inp('Backup passphrase:','password');if(!pw)return;j=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(j.iv)},await dk(pw,ub(j.salt)),ub(j.data))))}S=j;migrate();save();render()}catch(e){say('Could not open that backup (wrong passphrase or invalid file).')}}
 function logoUpOld(f){if(!f)return;const im=new Image;im.onload=()=>{const r=Math.min(1,240/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*r;c.height=im.height*r;c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.school.logo=c.toDataURL('image/png');save();render()};im.src=URL.createObjectURL(f)}
-function printAll(){const rows=dfilter(calc(ui.cls));if(!rows.length)return;$('pall').innerHTML=rows.map(r=>cardHTML(r,rows)).join('');document.body.classList.add('pall');print()}
+function printAll(){const rows=albRows();if(!rows.length)return;$('pall').innerHTML=rows.map(r=>cardHTML(r,rows)).join('');document.body.classList.add('pall');print()}
 addEventListener('afterprint',()=>{document.body.classList.remove('pall');$('pall').innerHTML=''});
 const safe=s=>String(s).replace(/[\\/:*?"<>|]+/g,'').trim()||'Student';
 const fname=r=>safe(r.s.name)+' - '+S.school.term+' '+S.school.session.replace(/\//g,'-');
@@ -332,11 +343,12 @@ function cardData(r){const s=r.s,c=s.class,R=rcDesign(c),M=cf(c).max,tot=tm(c),o
  if(cum){const an=annual(s);if(an)lines.push('Annual (cumulative) average: '+an.avg+'%, annual position: '+ord(an.pos)+' of '+an.pop+'.')}
  return{hl:R.hl?hlCard(s):null,rec:R.rec?recGroups(s):[],bmode:R.beh||'table',dmode:R.devs||'table',packs,subs,lines,head,info:[['Name: '+s.name,'Class: '+cname(c),'Adm no: '+(s.adm||'-')+'   Queue: '+r.q],['Gender: '+s.gender,'Age: '+age(s.dob),'Class size: '+r.pop],['Present: '+s.present+'   Absent: '+s.absent,'Department: '+(s.dept||'-'),'Next term: '+(S.school.resume||'')]],
   sum:['Total score: '+(ok?r.tot:''),'Average: '+(r.avg??'')+'%','Position: '+ord(r.pos)+' of '+r.pop+(r.dpos?' ('+s.dept+': '+ord(r.dpos)+' of '+r.dpop+')':''),'Grade: '+(ok?grade(r.avg,c).grade:'')],tcm:s.tc||(ok?cmt(r.avg,S.comments):''),pcm:s.pc||(ok?cmt(r.avg,S.pcomments):'')}}
-function mkPdf(r,rows,pw){const{jsPDF}=window.jspdf,s=r.s,sc=S.school,c=s.class,R=rcDesign(c),D=cardData(r),W=210,H=297,bm=R.bg?R.bgm:{t:12,r:10,b:12,l:10},L=+bm.l,RM=+bm.r,BM=+bm.b,CX=L+(W-L-RM)/2,th=R.theme||'colour',ac=hexRgb(R.accent),fs=D.subs.length>16?7:D.subs.length>12?8:8.5;
+function mkPdf(r,rows,pw,into,noadd){const{jsPDF}=window.jspdf,s=r.s,sc=S.school,c=s.class,R=rcDesign(c),D=cardData(r),W=210,H=297,bm=R.bg?R.bgm:{t:12,r:10,b:12,l:10},L=+bm.l,RM=+bm.r,BM=+bm.b,CX=L+(W-L-RM)/2,th=R.theme||'colour',ac=hexRgb(R.accent),fs=D.subs.length>16?7:D.subs.length>12?8:8.5;
  const lc=th=='mono'?0:150,hs=th=='mono'?{fillColor:[255,255,255],textColor:0,fontStyle:'bold',lineColor:0,lineWidth:.35}:th=='modern'?{fillColor:ac,textColor:255,fontStyle:'bold'}:{fillColor:tintRgb(ac,.87),textColor:20,fontStyle:'bold'},rule=th=='mono'?[0,0,0]:ac;
  const st={fontSize:fs,cellPadding:1.1,textColor:20,lineColor:lc},mg={left:L,right:RM,top:+bm.t,bottom:BM};
- const doc=new jsPDF(Object.assign({unit:'mm',format:'a4'},pw?{encryption:{userPassword:pw,ownerPassword:pw+'-owner',userPermissions:['print']}}:{}));
- const drawBg=()=>{if(R.bg){try{doc.addImage(R.bg,fmtOf(R.bg),0,0,W,H)}catch(e){}}};drawBg();const hook={willDrawPage:d=>{if(d.pageNumber>1)drawBg()}};
+ const doc=into||new jsPDF(Object.assign({unit:'mm',format:'a4'},pw?{encryption:{userPassword:pw,ownerPassword:pw+'-owner',userPermissions:['print']}}:{}));
+ if(into&&!noadd)doc.addPage();const p0=doc.internal.getNumberOfPages();
+ const drawBg=()=>{if(R.bg){try{doc.addImage(R.bg,fmtOf(R.bg),0,0,W,H)}catch(e){}}};drawBg();const hook={willDrawPage:d=>{if(d.pageNumber>p0)drawBg()}};
  let y=+bm.t;
  if(R.banner){try{const ip=doc.getImageProperties(R.banner),bw=W-L-RM,bh=Math.min(42,ip.height/ip.width*bw);doc.addImage(R.banner,fmtOf(R.banner),L,y,bw,bh);y+=bh+4}catch(e){}}
  else{if(sc.logo){try{const ip=doc.getImageProperties(sc.logo),h=18;doc.addImage(sc.logo,'PNG',L,y-2,Math.min(30,ip.width/ip.height*h),h)}catch(e){}}
@@ -1255,5 +1267,97 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  if(a=='term'){ui.rterm=ui.rterm==arg?'':arg;render();return}
  if(a=='pdf'){try{await recPdf(ui.rid)}catch(er){say('Could not make the PDF: '+(er&&er.message||'unknown error'))}}});
 document.addEventListener('input',e=>{const t=e.target;if(t.id=='rsq'){ui.rsq=t.value;const l=$('rlist');if(l)l.innerHTML=rcList()}});
+
+/* ---- Class album: all report cards in one book ---- */
+function albRows(){const rows=dfilter(calc(ui.cls));if(ui.albord=='pos')return[...rows].sort((a,b)=>(a.pos||9999)-(b.pos||9999));return rows}
+async function albumPdf(){const rows=albRows();if(!rows.length)return say('There are no students in this class.');if(!window.jspdf)return say('The PDF library did not load. Check your connection and reload.');
+ const btn=$('albpdf'),t0=btn&&btn.textContent;if(btn){btn.disabled=true;btn.textContent='Building album...'}
+ try{await new Promise(r=>setTimeout(r,30));
+  const{jsPDF}=window.jspdf,pw=ui.pw,sc=S.school,W=210,H=297,cov=ui.albcov!==false,per=34,ip=Math.ceil(rows.length/per);
+  const doc=new jsPDF(Object.assign({unit:'mm',format:'a4'},pw?{encryption:{userPassword:pw,ownerPassword:pw+'-owner',userPermissions:['print']}}:{}));
+  if(cov){let y=60;if(sc.logo){try{const p=doc.getImageProperties(sc.logo),h=34,w=Math.min(60,p.width/p.height*h);doc.addImage(sc.logo,'PNG',(W-w)/2,y,w,h);y+=h+10}catch(e){}}
+   doc.setFont('helvetica','bold');doc.setFontSize(22);doc.setTextColor(0);doc.text(doc.splitTextToSize(String(sc.name||'School').toUpperCase(),W-40),W/2,y,{align:'center'});y+=22;
+   doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text(contact(sc),W/2,y,{align:'center'});y+=30;
+   doc.setFont('helvetica','bold');doc.setFontSize(18);doc.text('REPORT SHEET ALBUM',W/2,y,{align:'center'});y+=12;
+   doc.setFontSize(14);doc.text(cname(ui.cls),W/2,y,{align:'center'});y+=9;doc.setFont('helvetica','normal');doc.setFontSize(12);doc.text(sc.term+' - '+sc.session+' Academic Session',W/2,y,{align:'center'});y+=9;
+   doc.text(rows.length+' student'+(rows.length>1?'s':''),W/2,y,{align:'center'});
+   for(let k=0;k<ip;k++)doc.addPage()}
+  const pg=[];
+  rows.forEach((r,i)=>{pg.push(doc.internal.getNumberOfPages()+(cov||i>0?1:0));mkPdf(r,rows,pw,doc,!cov&&i==0)});
+  if(cov)for(let k=0;k<ip;k++){doc.setPage(2+k);doc.setFont('helvetica','bold');doc.setFontSize(14);doc.setTextColor(0);doc.text('CONTENTS - '+cname(ui.cls),14,20);
+   rows.slice(k*per,(k+1)*per).forEach((r,j)=>{const y=32+j*7.5;doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text((k*per+j+1)+'.  '+r.s.name,14,y);doc.text(String(pg[k*per+j]),W-14,y,{align:'right'});doc.setDrawColor(210);doc.setLineWidth(.1);doc.line(14,y+2,W-14,y+2)})}
+  const N=doc.internal.getNumberOfPages();for(let p=cov?2:1;p<=N;p++){doc.setPage(p);doc.setFont('helvetica','normal');doc.setFontSize(7);doc.setTextColor(120);doc.text('Page '+p+' of '+N,W/2,H-4,{align:'center'})}
+  await saveFile(safe(cname(ui.cls))+' album - '+sc.term+' '+sc.session.replace(/\//g,'-')+'.pdf',doc.output('blob'))
+ }catch(er){say('Could not build the album: '+(er&&er.message||'unknown error'))}
+ finally{const b=$('albpdf');if(b){b.disabled=false;b.textContent=t0||'Class album (one PDF)'}}}
+document.addEventListener('click',e=>{const b=e.target.closest('#albpdf');if(b)albumPdf()});
+document.addEventListener('change',e=>{const t=e.target;if(t.id=='albord')ui.albord=t.value;else if(t.id=='albcov')ui.albcov=t.checked});
+
+/* ---- Full broadsheet: every subject's CA1, CA2, Exam, Total ---- */
+const BSL=['CA1','CA2','Exam'];
+function bsModel(){const cls=ui.cls;let rows=dfilter(calc(cls));if(ui.bso=='pos')rows=[...rows].sort((a,b)=>(a.pos||9999)-(b.pos||9999));
+ const off=rows.map(r=>new Set(offered(r.s).map(x=>x.name))),subs=[];
+ ((S.classes[cls]||{}).subjects||[]).forEach(x=>{if(x.name&&!subs.includes(x.name)&&off.some(o=>o.has(x.name)))subs.push(x.name)});
+ const M=cf(cls).max.map(v=>+v||0),T=M.reduce((a,b)=>a+b,0),pass=cf(cls).pass??40;
+ const cell=(i,n)=>{if(!off[i].has(n))return{na:1};const a=(S.scores[rows[i].s.id]||{})[n];if(!a||!a.some(v=>v!==''&&v!=null))return{};return{v:[0,1,2].map(k=>a[k]===''||a[k]==null?'':+a[k]),t:a.reduce((p,q)=>p+(+q||0),0)}};
+ const cells=rows.map((r,i)=>subs.map(n=>cell(i,n)));
+ const avg=(arr)=>{const x=arr.filter(v=>typeof v=='number');return x.length?Math.round(x.reduce((p,q)=>p+q,0)/x.length*10)/10:''};
+ const sa=subs.map((n,j)=>({v:[0,1,2].map(k=>avg(cells.map(c=>c[j].v&&c[j].v[k]))),t:avg(cells.map(c=>c[j].t))}));
+ return{cls,rows,subs,M,T,pass,full:ui.bsc!='tot',cells,sa,sumAvg:{tot:avg(rows.map(r=>r.avg==null?null:r.tot)),avg:avg(rows.map(r=>r.avg))}}}
+function bsBlocks(m,avail){const sw=m.full?35:12,sum=46,out=[];let cur={subs:[],sum:false},w=0;
+ m.subs.forEach((n,j)=>{if(cur.subs.length&&w+sw>avail){out.push(cur);cur={subs:[],sum:false};w=0}cur.subs.push(j);w+=sw});
+ if(cur.subs.length&&w+sum>avail){out.push(cur);cur={subs:[],sum:false}}cur.sum=true;out.push(cur);return out}
+const bsTitle=m=>cname(m.cls)+' broadsheet - '+S.school.term+' '+S.school.session;
+const bsPass=(m,t)=>t<m.T*m.pass/100;
+function bsTable(m,blk,sticky){const g=m.full?4:1,F=blk.subs;
+ const h1=`<tr><th rowspan="3" class="bsn">S/N</th><th rowspan="3" class="bsm">Name</th><th rowspan="3">Adm no</th>${F.map(j=>`<th colspan="${g}" data-bs="${esc(m.subs[j])}">${esc(m.subs[j])}</th>`).join('')}${blk.sum?'<th colspan="4">Summary</th>':''}</tr>`;
+ const h2='<tr>'+F.map(()=>(m.full?BSL.map(x=>`<th>${x}</th>`).join(''):'')+'<th>Total</th>').join('')+(blk.sum?'<th>Total</th><th>Avg %</th><th>Pos</th><th>Grade</th>':'')+'</tr>';
+ const h3='<tr class="bsmx">'+F.map(()=>(m.full?m.M.map(x=>`<th>${x}</th>`).join(''):'')+`<th>${m.T}</th>`).join('')+(blk.sum?`<th>${m.T*m.subs.length||''}</th><th>100</th><th></th><th></th>`:'')+'</tr>';
+ const body=m.rows.map((r,i)=>`<tr><td class="bsn">${i+1}</td><td class="bsm">${esc(r.s.name)}</td><td>${esc(r.s.adm||'')}</td>${F.map(j=>{const c=m.cells[i][j];if(c.na)return`<td class="bsg" colspan="${g}">-</td>`;const t=c.t==null?'':`<td class="bst${c.t!=null&&bsPass(m,c.t)?' bsf':''}">${c.t}</td>`;return(m.full?[0,1,2].map(k=>`<td>${c.v?c.v[k]:''}</td>`).join(''):'')+(c.t==null?'<td class="bst"></td>':t)}).join('')}${blk.sum?`<td class="bst">${r.avg==null?'':r.tot}</td><td>${r.avg??''}</td><td>${ord(r.pos)}</td><td>${r.avg==null?'':esc(grade(r.avg,m.cls).grade)}</td>`:''}</tr>`).join('');
+ const av=`<tr class="bsav"><td></td><td class="bsm">Class average</td><td></td>${F.map(j=>(m.full?m.sa[j].v.map(v=>`<td>${v}</td>`).join(''):'')+`<td class="bst">${m.sa[j].t}</td>`).join('')}${blk.sum?`<td class="bst">${m.sumAvg.tot}</td><td>${m.sumAvg.avg}</td><td></td><td></td>`:''}</tr>`;
+ return`<table class="bs${sticky?' bsx':''}"><thead>${h1}${h2}${h3}</thead><tbody>${body}${av}</tbody></table>`}
+function bsCard(){const m=bsModel();
+ if(!m.rows.length)return`<div class="card land"><h2>Full broadsheet</h2><select data-ui="cls">${copts(ui.cls)}</select> ${deptSel()}<p class="mu">No students in this class yet.</p></div>`;
+ return`<div class="card land"><h2>Full broadsheet: ${esc(cname(ui.cls))}, ${esc(S.school.term)} ${esc(S.school.session)}</h2>
+ <p class="row"><select data-ui="cls">${copts(ui.cls)}</select> <span>${deptSel()}</span></p>
+ <p class="row"><select id="bso" style="width:auto"><option value="list">Order: class list</option><option value="pos" ${ui.bso=='pos'?'selected':''}>Order: by position</option></select><select id="bsc" style="width:auto"><option value="full">Show CA1, CA2, Exam, Total</option><option value="tot" ${ui.bsc=='tot'?'selected':''}>Show subject totals only</option></select></p>
+ ${m.subs.length?`<div class="bsbar noprint"><button id="bsprev" aria-label="Previous subject">&#9664;</button><input type="range" id="bssl" min="0" max="1000" value="0" aria-label="Slide across subjects"><button id="bsnext" aria-label="Next subject">&#9654;</button></div><p class="row"><select id="bsjump" style="width:auto"><option value="">Jump to subject...</option>${m.subs.map(n=>`<option>${esc(n)}</option>`).join('')}</select></p>`:'<p class="mu">No subjects have been set for this class.</p>'}
+ <div class="bsw" id="bsw">${bsTable(m,{subs:m.subs.map((_,j)=>j),sum:true},true)}</div>
+ <p class="mu">Red totals are below the pass mark (${m.pass}% of ${m.T}). A dash means the student does not take that subject. Slide across to see every subject; the names stay in place.</p>
+ <p class="row noprint"><button class="pri" id="bspdf">Download PDF</button><button id="bsprint">Print</button><button id="bscsv">Download Excel (CSV)</button></p></div>`}
+function bsPrint(){const m=bsModel();if(!m.rows.length)return;const B=bsBlocks(m,m.full?208:208);
+ $('pall').innerHTML=B.map((b,i)=>`<div class="land bsb"><h3 style="margin:0 0 4px">${esc(S.school.name)} - ${esc(bsTitle(m))} (part ${i+1} of ${B.length})</h3>${bsTable(m,b,false)}</div>`).join('');document.body.classList.add('pall');print()}
+async function bsPdf(){const m=bsModel();if(!m.rows.length)return;if(!window.jspdf)return say('The PDF library did not load. Check your connection and reload.');
+ const{jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4',orientation:'landscape'}),W=297,H=210,B=bsBlocks(m,208),g=m.full?4:1;
+ B.forEach((b,bi)=>{if(bi)doc.addPage();
+  const head=[[{content:'S/N',rowSpan:3},{content:'NAME',rowSpan:3},{content:'ADM NO',rowSpan:3},...b.subs.map(j=>({content:m.subs[j],colSpan:g})),...(b.sum?[{content:'SUMMARY',colSpan:4}]:[])],
+   [...b.subs.flatMap(()=>[...(m.full?BSL:[]),'Total']),...(b.sum?['Total','Avg %','Pos','Grade']:[])],
+   [...b.subs.flatMap(()=>[...(m.full?m.M.map(String):[]),String(m.T)]),...(b.sum?[String(m.T*m.subs.length||''),'100','','']:[])]];
+  const body=m.rows.map((r,i)=>[String(i+1),r.s.name,r.s.adm||'',...b.subs.flatMap(j=>{const c=m.cells[i][j];if(c.na)return[...Array(g)].map((_,k)=>k?'':'-').slice(0,g);return[...(m.full?[0,1,2].map(k=>c.v?String(c.v[k]):''):[]),c.t==null?'':String(c.t)]}),...(b.sum?[r.avg==null?'':String(r.tot),r.avg==null?'':String(r.avg),r.avg==null?'':ord(r.pos),r.avg==null?'':grade(r.avg,m.cls).grade]:[])]);
+  body.push(['','Class average','',...b.subs.flatMap(j=>[...(m.full?m.sa[j].v.map(String):[]),String(m.sa[j].t)]),...(b.sum?[String(m.sumAvg.tot),String(m.sumAvg.avg),'','']:[])]);
+  const cs={0:{cellWidth:8,halign:'center'},1:{cellWidth:46,overflow:'ellipsize',halign:'left'},2:{cellWidth:15}};let ci=3;
+  b.subs.forEach(()=>{if(m.full)for(let k=0;k<3;k++)cs[ci++]={cellWidth:k==2?9:8};cs[ci++]={cellWidth:m.full?10:12,fontStyle:'bold'}});if(b.sum){[12,12,11,11].forEach(w=>{cs[ci++]={cellWidth:w}})}
+  const nameR=m.rows.length,tcols=[];let c0=3;b.subs.forEach(()=>{c0+=m.full?3:0;tcols.push(c0);c0++});
+  doc.autoTable({startY:24,theme:'grid',margin:{top:24,left:10,right:10,bottom:12},styles:{fontSize:7,cellPadding:.9,halign:'center',valign:'middle',lineColor:150,lineWidth:.1,textColor:20},headStyles:{fillColor:[230,230,230],textColor:20,fontStyle:'bold',lineColor:120},columnStyles:cs,head,body,
+   didParseCell:d=>{if(d.section=='body'&&d.row.index==nameR){d.cell.styles.fontStyle='bold';d.cell.styles.fillColor=[240,240,240]}
+    else if(d.section=='body'&&tcols.includes(d.column.index)){const v=parseFloat(d.cell.raw);if(!isNaN(v)&&bsPass(m,v))d.cell.styles.textColor=[200,0,0]}},
+   didDrawPage:()=>{doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(0);doc.text(String(S.school.name||'').toUpperCase(),W/2,10,{align:'center'});doc.setFontSize(9);doc.setFont('helvetica','normal');doc.text(bsTitle(m).toUpperCase()+'  (part '+(bi+1)+' of '+B.length+')',W/2,16,{align:'center'})}})});
+ const N=doc.internal.getNumberOfPages();for(let p=1;p<=N;p++){doc.setPage(p);doc.setFontSize(7);doc.setTextColor(120);doc.text('Page '+p+' of '+N,W/2,H-5,{align:'center'})}
+ await saveFile(safe(cname(m.cls))+' broadsheet - '+S.school.term+' '+S.school.session.replace(/\//g,'-')+'.pdf',doc.output('blob'))}
+async function bsCsv(){const m=bsModel(),q=v=>'"'+String(v??'').replace(/"/g,'""')+'"',L=[];
+ L.push(['S/N','Name','Adm no',...m.subs.flatMap(n=>[...(m.full?BSL.map(x=>n+' '+x):[]),n+' Total']),'Total','Avg %','Position','Grade'].map(q).join(','));
+ m.rows.forEach((r,i)=>L.push([i+1,r.s.name,r.s.adm||'',...m.subs.flatMap((n,j)=>{const c=m.cells[i][j];if(c.na)return[...(m.full?[0,1,2].map(()=>''):[]),''];return[...(m.full?[0,1,2].map(k=>c.v?c.v[k]:''):[]),c.t??'']}),r.avg==null?'':r.tot,r.avg??'',r.avg==null?'':ord(r.pos),r.avg==null?'':grade(r.avg,m.cls).grade].map(q).join(',')));
+ await saveFile(safe(cname(m.cls))+' broadsheet - '+S.school.term+' '+S.school.session.replace(/\//g,'-')+'.csv',new Blob(['﻿'+L.join('\r\n')],{type:'text/csv'}))}
+(function(){const W=()=>document.getElementById('bsw'),first=()=>{const w=W();return w?(w.querySelector('.bsm')?.offsetWidth||0)+(w.querySelector('.bsn')?.offsetWidth||0):0};
+ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const w=W();
+  if(b.id=='bspdf')bsPdf().catch(er=>say('Could not make the PDF: '+(er&&er.message||'unknown error')));
+  else if(b.id=='bsprint')bsPrint();else if(b.id=='bscsv')bsCsv().catch(er=>say('Could not save the file: '+(er&&er.message||'unknown error')));
+  else if((b.id=='bsprev'||b.id=='bsnext')&&w){const hs=[...w.querySelectorAll('thead tr:first-child th[data-bs]')],x=w.scrollLeft+first();let t=null;
+   if(b.id=='bsnext')t=hs.find(h=>h.offsetLeft>x+4);else t=[...hs].reverse().find(h=>h.offsetLeft<x-4);
+   w.scrollTo({left:t?t.offsetLeft-first():(b.id=='bsnext'?w.scrollWidth:0),behavior:'smooth'})}});
+ document.addEventListener('input',e=>{if(e.target.id=='bssl'){const w=W();if(w)w.scrollLeft=e.target.value/1000*(w.scrollWidth-w.clientWidth)}});
+ document.addEventListener('scroll',e=>{const w=e.target;if(w&&w.id=='bsw'){const s=document.getElementById('bssl'),r=w.scrollWidth-w.clientWidth;if(s&&r>0)s.value=Math.round(w.scrollLeft/r*1000)}},true);
+ document.addEventListener('change',e=>{const t=e.target;if(t.id=='bso'){ui.bso=t.value;render()}else if(t.id=='bsc'){ui.bsc=t.value;render()}
+  else if(t.id=='bsjump'&&t.value){const w=W();if(w){const h=[...w.querySelectorAll('thead tr:first-child th[data-bs]')].find(x=>x.dataset.bs==t.value);if(h)w.scrollTo({left:h.offsetLeft-first(),behavior:'smooth'})}t.value=''}})})();
 
 if(S.setupDone===false)tab='Wizard';render();showLock();cInit();</script></body></html>
